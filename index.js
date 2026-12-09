@@ -100,8 +100,11 @@ client.on(Events.InteractionCreate, async interaction => {
 	}
 });
 
-
-client.on(Events.MessageCreate, async (message) => {
+/**
+ * 
+ * @param {import('discord.js').OmitPartialGroupDMChannel<Message<boolean>>} message 
+ */
+async function processMessage(message) {
     // ignore webhooks
     if (message.webhookId) return;
 
@@ -175,7 +178,11 @@ client.on(Events.MessageCreate, async (message) => {
     if (behaviors.defaults || behaviors.malicious_redirects)
         if (await maliciousRedirect(message, memberFromMessage))
             return; // it was addressed here
-});
+}
+
+client.on(Events.MessageCreate, async (message) => await processMessage(message));
+
+client.on(Events.MessageUpdate, async (_, newMessage) => await processMessage(newMessage));
 
 client.on(Events.GuildCreate, async (guild) => {
     // check if this user is blocked by the bot
