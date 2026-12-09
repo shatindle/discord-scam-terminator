@@ -182,7 +182,13 @@ async function processMessage(message) {
 
 client.on(Events.MessageCreate, async (message) => await processMessage(message));
 
-client.on(Events.MessageUpdate, async (_, newMessage) => await processMessage(newMessage));
+client.on(Events.MessageUpdate, async (oldMessage, newMessage) => {
+    // only process messages newer than 5 minutes ago
+    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);
+    if (oldMessage?.createdAt && oldMessage.createdAt > fiveMinutesAgo) {
+        await processMessage(newMessage);
+    }
+});
 
 client.on(Events.GuildCreate, async (guild) => {
     // check if this user is blocked by the bot
