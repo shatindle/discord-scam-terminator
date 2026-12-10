@@ -483,7 +483,7 @@ async function isSafeDeepCheck(url, final = false) {
 /**
  * 
  * @param {String} url 
- * @returns {String|Null}
+ * @returns {Promise<String|Null>}
  */
 async function getServerIdFromInvite(url) {
     try {
