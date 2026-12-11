@@ -82,7 +82,7 @@
 <main class="clean-page">
 	<section class="clean-hero panel">
 		<div class="clean-copy">
-			<h1>Protecting over 1.5 million Discord users</h1>
+			<h1>Protecting over 2.25 million Discord users</h1>
 			<p class="clean-lead">
 				Since Scam Hunter's creation on December 25, 2021, the bot has evolved to be an efficient moderation tool for Discord communities that detects threats and removes bad actors and their content before they become a problem for the community and moderation team.
 			</p>
